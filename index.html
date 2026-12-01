@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rohit | Developer Portfolio</title>
+
+    <style>
+
+        /* =========================
+           BASIC RESET
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #050816;
+            color: white;
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+
+        /* =========================
+           ANIMATED GAME BACKGROUND
+        ========================= */
+
+        #gameCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 100%;
+
+            z-index: -2;
+        }
+
+        body::before {
+            content: "";
+
+            position: fixed;
+            inset: 0;
+
+            background:
+                radial-gradient(
+                    circle at 20% 30%,
+                    rgba(0, 247, 255, 0.08),
+                    transparent 30%
+                ),
+
+                radial-gradient(
+                    circle at 80% 70%,
+                    rgba(255, 0, 200, 0.08),
+                    transparent 30%
+                );
+
+            pointer-events: none;
+
+            z-index: -1;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        nav {
+            position: fixed;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+
+            display: flex;
+
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 22px 7%;
+
+            background: rgba(5, 8, 22, 0.75);
+
+            backdrop-filter: blur(12px);
+
+            border-bottom: 1px solid #1c2b4a;
+
+            z-index: 100;
+        }
+
+        .logo {
+            color: #00f7ff;
+
+            letter-spacing: 3px;
+
+            text-shadow:
+                0 0 10px #00f7ff;
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            letter-spacing: 2px;
+
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #00f7ff;
+
+            text-shadow:
+                0 0 10px #00f7ff;
+        }
+
+
+        /* =========================
+           HERO SECTION
+        ========================= */
+
+        .hero {
+            min-height: 100vh;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 70px;
+
+            padding: 130px 10% 60px;
+        }
+
+        .hero-text {
+            max-width: 650px;
+        }
+
+        .small-text {
+            color: #00f7ff;
+
+            font-size: 13px;
+
+            letter-spacing: 4px;
+
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(45px, 7vw, 90px);
+
+            line-height: 1;
+        }
+
+        .hero h1 span {
+            color: #00f7ff;
+
+            text-shadow:
+                0 0 10px #00f7ff,
+                0 0 30px #00f7ff,
+                0 0 60px #00f7ff;
+        }
+
+        .hero h2 {
+            margin-top: 25px;
+
+            font-size: 30px;
+
+            color: #b7c5e0;
+        }
+
+        #typing {
+            color: #ff2bd6;
+
+            text-shadow:
+                0 0 10px #ff2bd6;
+        }
+
+        .description {
+            margin-top: 25px;
+
+            color: #9caac5;
+
+            line-height: 1.7;
+
+            max-width: 550px;
+
+            font-size: 16px;
+        }
+
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        .buttons {
+            display: flex;
+
+            gap: 15px;
+
+            margin-top: 35px;
+        }
+
+        .btn {
+            text-decoration: none;
+
+            color: #001014;
+
+            background: #00f7ff;
+
+            padding: 15px 25px;
+
+            font-weight: bold;
+
+            letter-spacing: 1px;
+
+            transition: 0.3s;
+
+            clip-path: polygon(
+                0 0,
+                90% 0,
+                100% 30%,
+                100% 100%,
+                10% 100%,
+                0 70%
+            );
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 0 20px #00f7ff,
+                0 0 50px #00f7ff;
+        }
+
+        .btn.second {
+            background: transparent;
+
+            color: #00f7ff;
+
+            border: 1px solid #00f7ff;
+        }
+
+
+        /* =========================
+           PLAYER CARD
+        ========================= */
+
+        .player-card {
+            width: 340px;
+
+            padding: 35px;
+
+            background: rgba(10, 20, 40, 0.85);
+
+            border: 1px solid #00f7ff;
+
+            box-shadow:
+                0 0 20px rgba(0, 247, 255, 0.2),
+                inset 0 0 30px rgba(0, 247, 255, 0.05);
+
+            text-align: center;
+
+            position: relative;
+
+            transition: 0.4s;
+        }
+
+        .player-card:hover {
+            transform: translateY(-10px);
+
+            box-shadow:
+                0 0 30px rgba(0, 247, 255, 0.4);
+        }
+
+        .level {
+            position: absolute;
+
+            top: 15px;
+            right: 15px;
+
+            color: #00f7ff;
+
+            font-size: 12px;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+
+            margin: 10px auto 20px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            font-size: 60px;
+
+            background: #111d35;
+
+            border: 2px solid #00f7ff;
+
+            box-shadow:
+                0 0 20px #00f7ff;
+        }
+
+        .player-card h2 {
+            letter-spacing: 4px;
+        }
+
+        .player-card p {
+            color: #8d9ab3;
+
+            font-size: 11px;
+
+            margin-top: 8px;
+        }
+
+        .stats {
+            margin-top: 30px;
+
+            text-align: left;
+        }
+
+        .stats > div {
+            margin-bottom: 15px;
+        }
+
+        .stats span {
+            font-size: 11px;
+
+            letter-spacing: 1px;
+        }
+
+        .bar {
+            height: 5px;
+
+            background: #202b42;
+
+            margin-top: 6px;
+        }
+
+        .bar i {
+            display: block;
+
+            height: 100%;
+
+            background: #00f7ff;
+
+            box-shadow:
+                0 0 10px #00f7ff;
+        }
+
+
+        /* =========================
+           GENERAL SECTIONS
+        ========================= */
+
+        .section {
+            min-height: 80vh;
+
+            padding: 120px 10%;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+        }
+
+        .section h2 {
+            font-size: 55px;
+
+            margin-bottom: 50px;
+        }
+
+
+        /* =========================
+           SKILLS
+        ========================= */
+
+        .skill-container {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, minmax(250px, 1fr));
+
+            gap: 20px;
+        }
+
+        .skill {
+            padding: 25px;
+
+            background: rgba(15, 25, 50, 0.8);
+
+            border: 1px solid #263a5c;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            transition: 0.3s;
+        }
+
+        .skill:hover {
+            border-color: #00f7ff;
+
+            transform: translateX(10px);
+
+            box-shadow:
+                0 0 20px rgba(0, 247, 255, 0.2);
+        }
+
+        .skill strong {
+            color: #00f7ff;
+        }
+
+
+        /* =========================
+           PROJECTS
+        ========================= */
+
+        .projects {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 25px;
+        }
+
+        .project {
+            padding: 30px;
+
+            min-height: 280px;
+
+            background: rgba(10, 20, 40, 0.85);
+
+            border: 1px solid #263a5c;
+
+            transition: 0.3s;
+        }
+
+        .project:hover {
+            transform: translateY(-10px);
+
+            border-color: #ff2bd6;
+
+            box-shadow:
+                0 0 30px rgba(255, 43, 214, 0.2);
+        }
+
+        .mission {
+            color: #ff2bd6;
+
+            font-size: 11px;
+
+            letter-spacing: 3px;
+        }
+
+        .project h3 {
+            margin: 25px 0;
+
+            font-size: 23px;
+        }
+
+        .project p {
+            color: #9caac5;
+
+            line-height: 1.6;
+        }
+
+        .project button {
+            margin-top: 25px;
+
+            padding: 10px 15px;
+
+            background: transparent;
+
+            color: #00f7ff;
+
+            border: 1px solid #00f7ff;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .project button:hover {
+            background: #00f7ff;
+
+            color: #050816;
+
+            box-shadow:
+                0 0 15px #00f7ff;
+        }
+
+
+        /* =========================
+           CONTACT
+        ========================= */
+
+        .contact {
+            text-align: center;
+
+            align-items: center;
+        }
+
+        .contact h2 {
+            margin-bottom: 15px;
+        }
+
+        .contact > p {
+            color: #9caac5;
+        }
+
+        .contact-buttons {
+            display: flex;
+
+            gap: 15px;
+
+            margin-top: 30px;
+        }
+
+        .contact-buttons a {
+            padding: 15px 25px;
+
+            color: white;
+
+            text-decoration: none;
+
+            border: 1px solid #00f7ff;
+
+            transition: 0.3s;
+        }
+
+        .contact-buttons a:hover {
+            background: #00f7ff;
+
+            color: #050816;
+
+            box-shadow:
+                0 0 20px #00f7ff;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            text-align: center;
+
+            padding: 30px;
+
+            color: #59677f;
+
+            border-top: 1px solid #1c2b4a;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 850px) {
+
+            nav {
+                padding: 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                flex-direction: column;
+
+                text-align: center;
+
+                padding:
+                    130px 20px 60px;
+            }
+
+            .hero-text {
+                width: 100%;
+            }
+
+            .description {
+                margin-left: auto;
+
+                margin-right: auto;
+            }
+
+            .buttons {
+                justify-content: center;
+
+                flex-wrap: wrap;
+            }
+
+            .player-card {
+                width: 100%;
+
+                max-width: 340px;
+            }
+
+            .section {
+                padding: 100px 20px;
+            }
+
+            .section h2 {
+                font-size: 40px;
+            }
+
+            .skill-container,
+            .projects {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         GAME BACKGROUND
+    ========================= -->
+
+    <canvas id="gameCanvas"></canvas>
+
+
+    <!-- =========================
+         NAVBAR
+    ========================= -->
+
+    <nav>
+
+        <h2 class="logo">
+            ROHIT<span>.DEV</span>
+        </h2>
+
+        <div class="nav-links">
+
+            <a href="#home">HOME</a>
+
+            <a href="#skills">SKILLS</a>
+
+            <a href="#projects">MISSIONS</a>
+
+            <a href="#contact">CONTACT</a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =========================
+         HOME
+    ========================= -->
+
+    <section id="home" class="hero">
+
+
+        <div class="hero-text">
+
+            <p class="small-text">
+                PLAYER 01 • ONLINE
+            </p>
+
+
+            <h1>
+                HI, I'M <span>ROHIT</span>
+            </h1>
+
+
+            <h2>
+                <span id="typing"></span>
+            </h2>
+
+
+            <p class="description">
+
+                BTech student and aspiring software engineer.
+                Currently grinding HTML, CSS, JavaScript and DSA.
+
+            </p>
+
+
+            <div class="buttons">
+
+                <a href="#projects" class="btn">
+                    START GAME
+                </a>
+
+                <a href="#contact" class="btn second">
+                    CONTACT ME
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- PLAYER CARD -->
+
+        <div class="player-card">
+
+            <div class="level">
+                LVL 01
+            </div>
+
+
+            <div class="avatar">
+                👨‍💻
+            </div>
+
+
+            <h2>
+                ROHIT
+            </h2>
+
+
+            <p>
+                SOFTWARE ENGINEER IN TRAINING
+            </p>
+
+
+            <div class="stats">
+
+
+                <div>
+
+                    <span>
+                        HTML
+                    </span>
+
+                    <div class="bar">
+
+                        <i style="width:85%"></i>
+
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        CSS
+                    </span>
+
+                    <div class="bar">
+
+                        <i style="width:70%"></i>
+
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        JAVASCRIPT
+                    </span>
+
+                    <div class="bar">
+
+                        <i style="width:35%"></i>
+
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        DSA
+                    </span>
+
+                    <div class="bar">
+
+                        <i style="width:20%"></i>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         SKILLS
+    ========================= -->
+
+    <section id="skills" class="section">
+
+        <p class="small-text">
+            PLAYER ABILITIES
+        </p>
+
+
+        <h2>
+            SKILL TREE
+        </h2>
+
+
+        <div class="skill-container">
+
+
+            <div class="skill">
+
+                <span>
+                    HTML
+                </span>
+
+                <strong>
+                    85%
+                </strong>
+
+            </div>
+
+
+            <div class="skill">
+
+                <span>
+                    CSS
+                </span>
+
+                <strong>
+                    70%
+                </strong>
+
+            </div>
+
+
+            <div class="skill">
+
+                <span>
+                    JavaScript
+                </span>
+
+                <strong>
+                    35%
+                </strong>
+
+            </div>
+
+
+            <div class="skill">
+
+                <span>
+                    C / C++
+                </span>
+
+                <strong>
+                    40%
+                </strong>
+
+            </div>
+
+
+            <div class="skill">
+
+                <span>
+                    Python
+                </span>
+
+                <strong>
+                    30%
+                </strong>
+
+            </div>
+
+
+            <div class="skill">
+
+                <span>
+                    DSA
+                </span>
+
+                <strong>
+                    20%
+                </strong>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         PROJECTS
+    ========================= -->
+
+    <section id="projects" class="section">
+
+
+        <p class="small-text">
+            COMPLETED MISSIONS
+        </p>
+
+
+        <h2>
+            PROJECTS
+        </h2>
+
+
+        <div class="projects">
+
+
+            <div class="project">
+
+                <span class="mission">
+                    MISSION 01
+                </span>
+
+
+                <h3>
+                    🚚 Smart Logistics
+                </h3>
+
+
+                <p>
+
+                    A smart logistics platform designed
+                    to help vehicles navigate difficult
+                    terrain and detect route problems.
+
+                </p>
+
+
+                <button>
+                    VIEW MISSION
+                </button>
+
+            </div>
+
+
+
+            <div class="project">
+
+                <span class="mission">
+                    MISSION 02
+                </span>
+
+
+                <h3>
+                    🌐 Portfolio Website
+                </h3>
+
+
+                <p>
+
+                    A gaming-style developer portfolio
+                    built using HTML, CSS and JavaScript.
+
+                </p>
+
+
+                <button>
+                    VIEW MISSION
+                </button>
+
+            </div>
+
+
+
+            <div class="project">
+
+                <span class="mission">
+                    MISSION 03
+                </span>
+
+
+                <h3>
+                    🚀 NEXT PROJECT
+                </h3>
+
+
+                <p>
+
+                    Currently locked...
+
+                    Complete more coding missions
+                    to unlock.
+
+                </p>
+
+
+                <button>
+                    LOCKED 🔒
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         CONTACT
+    ========================= -->
+
+    <section id="contact" class="section contact">
+
+
+        <p class="small-text">
+            COMMUNICATION TERMINAL
+        </p>
+
+
+        <h2>
+            LET'S CONNECT
+        </h2>
+
+
+        <p>
+            Want to build something cool?
+        </p>
+
+
+        <div class="contact-buttons">
+
+
+            <a href="mailto:yourmail@gmail.com">
+                EMAIL
+            </a>
+
+
+            <a href="#">
+                GITHUB
+            </a>
+
+
+            <a href="#">
+                LINKEDIN
+            </a>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <footer>
+
+        © 2026 ROHIT.DEV
+        |
+        PLAYER STILL GRINDING 🎮
+
+    </footer>
+
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================= -->
+
+    <script>
+
+        /* =========================
+           TYPING EFFECT
+        ========================= */
+
+        const words = [
+
+            "WEB DEVELOPER",
+
+            "SOFTWARE ENGINEER",
+
+            "PROBLEM SOLVER",
+
+            "FUTURE FAANG ENGINEER"
+
+        ];
+
+
+        let wordIndex = 0;
+
+        let letterIndex = 0;
+
+
+        const typing =
+            document.getElementById("typing");
+
+
+        function type() {
+
+            if (
+                letterIndex <
+                words[wordIndex].length
+            ) {
+
+                typing.textContent +=
+                    words[wordIndex][letterIndex];
+
+                letterIndex++;
+
+                setTimeout(type, 100);
+
+            }
+
+            else {
+
+                setTimeout(erase, 1500);
+
+            }
+
+        }
+
+
+        function erase() {
+
+            if (letterIndex > 0) {
+
+                typing.textContent =
+                    words[wordIndex].substring(
+                        0,
+                        letterIndex - 1
+                    );
+
+                letterIndex--;
+
+                setTimeout(erase, 50);
+
+            }
+
+            else {
+
+                wordIndex++;
+
+                if (
+                    wordIndex >= words.length
+                ) {
+
+                    wordIndex = 0;
+
+                }
+
+                setTimeout(type, 500);
+
+            }
+
+        }
+
+
+        type();
+
+
+
+        /* =========================
+           GAME PARTICLE BACKGROUND
+        ========================= */
+
+        const canvas =
+            document.getElementById("gameCanvas");
+
+
+        const ctx =
+            canvas.getContext("2d");
+
+
+        canvas.width =
+            window.innerWidth;
+
+        canvas.height =
+            window.innerHeight;
+
+
+        let particles = [];
+
+
+        for (
+            let i = 0;
+            i < 120;
+            i++
+        ) {
+
+            particles.push({
+
+                x:
+                    Math.random()
+                    * canvas.width,
+
+                y:
+                    Math.random()
+                    * canvas.height,
+
+                size:
+                    Math.random()
+                    * 2 + 1,
+
+                speed:
+                    Math.random()
+                    * 0.7 + 0.2
+
+            });
+
+        }
+
+
+
+        function animateBackground() {
+
+
+            ctx.clearRect(
+
+                0,
+
+                0,
+
+                canvas.width,
+
+                canvas.height
+
+            );
+
+
+            particles.forEach(
+                particle => {
+
+
+                particle.y -=
+                    particle.speed;
+
+
+                if (
+                    particle.y < 0
+                ) {
+
+                    particle.y =
+                        canvas.height;
+
+                    particle.x =
+                        Math.random()
+                        * canvas.width;
+
+                }
+
+
+                ctx.beginPath();
+
+
+                ctx.arc(
+
+                    particle.x,
+
+                    particle.y,
+
+                    particle.size,
+
+                    0,
+
+                    Math.PI * 2
+
+                );
+
+
+                ctx.fillStyle =
+                    "#00f7ff";
+
+
+                ctx.globalAlpha =
+                    0.5;
+
+
+                ctx.fill();
+
+
+            });
+
+
+            requestAnimationFrame(
+                animateBackground
+            );
+
+        }
+
+
+        animateBackground();
+
+
+
+        /* =========================
+           RESIZE CANVAS
+        ========================= */
+
+        window.addEventListener(
+            "resize",
+            () => {
+
+                canvas.width =
+                    window.innerWidth;
+
+                canvas.height =
+                    window.innerHeight;
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>
